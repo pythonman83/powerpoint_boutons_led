@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO de base -->
+    <meta name="description" content="Présentation interactive du projet Arduino Uno R3 : LED contrôlée par deux boutons poussoirs (va-et-vient). Schéma de câblage, code Arduino, tests, anti-rebond et pistes d'amélioration. Par MODE 83, centre de formation numérique à Draguignan (Var) depuis 1990.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://exemple.com/projet-arduino-led-boutons-poussoirs">
+    <link rel="alternate" hreflang="fr" href="https://exemple.com/projet-arduino-led-boutons-poussoirs">
+    <link rel="alternate" hreflang="x-default" href="https://exemple.com/projet-arduino-led-boutons-poussoirs">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="MODE 83">
+    <meta property="og:title" content="Projet Arduino - LED et Boutons Poussoirs (Va-et-vient)">
+    <meta property="og:description" content="LED contrôlée par deux boutons poussoirs : schéma, code Arduino, tests et anti-rebond. Présentation MODE 83 (Draguignan, Var) – depuis 1990.">
+    <meta property="og:url" content="https://exemple.com/projet-arduino-led-boutons-poussoirs">
+    <meta property="og:image" content="https://exemple.com/assets/arduino-led-boutons-1200x630.jpg">
+    <meta property="og:image:alt" content="Montage Arduino Uno avec LED et deux boutons poussoirs sur breadboard">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Projet Arduino - LED et Boutons Poussoirs (Va-et-vient)">
+    <meta name="twitter:description" content="Schéma, code, tests et anti-rebond. Par MODE 83, centre de formation numérique à Draguignan (Var) depuis 1990.">
+    <meta name="twitter:image" content="https://exemple.com/assets/arduino-led-boutons-1200x630.jpg">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+
+    
+
+    <!-- Données structurées JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Projet Arduino - LED et Boutons Poussoirs (Va-et-vient)",
+      "url": "https://exemple.com/projet-arduino-led-boutons-poussoirs",
+      "inLanguage": "fr-FR",
+      "description": "Présentation interactive : LED contrôlée par deux boutons poussoirs (va-et-vient) avec schéma, code Arduino, tests, anti-rebond et améliorations.",
+      "author": { "@type": "Person", "name": "Jean-Claude Lugo" },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "MODE 83",
+        "url": "https://exemple.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Draguignan",
+          "addressRegion": "Var",
+          "addressCountry": "FR"
+        },
+        "foundingDate": "1990"
+      }
+    }
+    </script>
+    <title>Arduino - LED et Boutons Poussoirs (Va-et-vient)</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- jsPDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="download-section">
+            <button class="download-btn" onclick="downloadPDF()">📄 Télécharger en PDF</button>
+            <button class="download-btn" onclick="downloadPowerPointStructure()" style="margin-top: 10px;">📊 Télécharger pour PowerPoint</button>
+        </div>
+
+        <div class="slide-counter">
+            <span id="slideNumber">1</span> / <span id="totalSlides">12</span>
+        </div>
+
+        <!-- Slide 1: Page de garde -->
+        <div class="slide active">
+            <h1>Projet Arduino Uno R3 - Va-et-vient REMN 2025</h1>
+            <div class="subtitle">Allumer puis éteindre une LED avec deux boutons poussoirs</div>
+            <br>
+            <div class="subtitle">Présenté par Jean-Claude Lugo</div>
+
+            <div id="dateFR" aria-live="polite"></div>
+
+            <div class="logo-section">
+                <div class="mode83-logo">MODE 83, centre de formation numérique de référence à Draguignan (Var) depuis 1990.</div>
+            </div>
+            <div class="arduino-visual">
+                🔧 Arduino Uno + 💡 LED + ⚡ 2 Boutons Poussoirs
+            </div>
+            <div class="interactive-demo">
+                <div class="button-demo">
+                    <div class="button" onclick="toggleLED('on')">ON</div>
+                    <div class="led led-off" id="demoLED"></div>
+                    <div class="button" onclick="toggleLED('off')">OFF</div>
+                </div>
+                <p style="color: #666; margin-top: 10px;">Cliquez sur les boutons pour tester !</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Pourquoi je suis devant vous -->
+        <div class="slide">
+            <h2>Pourquoi je suis devant vous</h2>
+            <ul>
+                <li><strong>Présentation :</strong> Jean-Claude Lugo</li>
+                <li><strong>Formation :</strong> Responsable d'Espace de Médiation Numérique (REMN)</li>
+                <li><strong>Objectif :</strong> Montrer mes compétences techniques, pédagogiques et de médiation</li>
+                <li><strong>Projet choisi :</strong> Apprentissage de la logique séquentielle avec Arduino</li>
+            </ul>
+            <div class="date-time-led" aria-live="polite"></div>
+        </div>
+
+        <!-- Slide 3: Présentation MODE 83 -->
+        <div class="slide">
+            <h2>Présentation de l'organisme MODE 83</h2>
+            <ul>
+                <li><span class="highlight">Créé en 1990</span>, spécialisé dans le numérique</li>
+                <li><strong>Formations :</strong> Développement web, réseaux, médiation numérique</li>
+                <li><strong>Mission :</strong> Former, accompagner et insérer dans les métiers d'avenir</li>
+                <li><strong>Expertise :</strong> Plus de 30 ans d'expérience dans la formation numérique</li>
+                <li><strong>Label :</strong> Grande École du Numérique</li>
+            </ul>
+            <div class="arduino-visual">🎓 Formation • 🤝 Accompagnement • 🚀 Insertion professionnelle</div>
+            <div class="date-time-led" aria-live="polite"></div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+            <h2>L'Arduino Uno R3</h2>
+            <ul>
+                <li><strong>Carte électronique open-source</strong></li>
+                <li><strong>Microcontrôleur :</strong> ATmega328P</li>
+                <li><strong>14 entrées/sorties numériques</strong>, 6 analogiques</li>
+                <li><strong>Points forts :</strong> Simplicité, accessibilité, pédagogie</li>
+            </ul>
+            <div class="arduino-visual">⚡ ATmega328P • 📊 20 E/S • 🔧 Open Source • 🎓 Pédagogique</div>
+            <div class="date-time-led" aria-live="polite"></div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide">
+            <h2>Outil de simulation : Tinkercad</h2>
+            <ul>
+                <li><strong>Permet de simuler</strong> <a href="https://www.tinkercad.com/" target="_blank">circuits et codes</a></li>
+                <li><strong>Réduit les erreurs</strong> avant montage réel</li>
+                <li><strong>Idéal pour l'apprentissage</strong> et l'autonomie</li>
+                <li><strong>Interface intuitive</strong> pour débutants</li>
+            </ul>
+            <div class="arduino-visual">🖥️ Simulation • ✅ Validation • 📚 Apprentissage • 🎯 Autonomie</div>
+            <div class="date-time-led" aria-live="polite"></div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide">
+            <h2>Le projet choisi : Va-et-vient</h2>
+            <h3>Objectif :</h3>
+            <ul>
+                <li><strong>Bouton 1 (Pin 2)</strong> allume la LED</li>
+                <li><strong>Bouton 2 (Pin 3)</strong> éteint la LED</li>
+            </ul>
+            <h3>Utilité :</h3>
+            <ul>
+                <li>Comprendre les <code class="highlight">entrées numériques</code></li>
+                <li><strong>Application :</strong> Interrupteur va-et-vient classique</li>
+            </ul>
+            <div class="interactive-demo">
+                <div class="button-demo">
+                    <div class="button">Pin 2</div>
+                    <div class="led led-red" id="projectLED"></div>
+                    <div class="button">Pin 3</div>
+                </div>
+            </div>
+            <div class="date-time-led" aria-live="polite"></div>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="slide">
+            <h2>Le code Arduino</h2>
+            <h3>Structure du code :</h3>
+            <ul>
+                <li><strong>Déclaration</strong> des broches</li>
+                <li><strong>Setup :</strong> Configurer les entrées/sorties</li>
+                <li><strong>Loop :</strong> Lire les boutons et contrôler la LED</li>
+            </ul>
+            <div class="code-block">
+const int LED_PIN = 13;<br>
+const int BTN_ON = 2;<br>
+const int BTN_OFF = 3;<br><br>
+void setup() {<br>
+&nbsp;&nbsp;pinMode(LED_PIN, OUTPUT);<br>
+&nbsp;&nbsp;pinMode(BTN_ON, INPUT);<br>
+&nbsp;&nbsp;pinMode(BTN_OFF, INPUT);<br>
+}<br><br>
+void loop() {<br>
+&nbsp;&nbsp;if(digitalRead(BTN_ON)) digitalWrite(LED_PIN, HIGH);<br>
+&nbsp;&nbsp;if(digitalRead(BTN_OFF)) digitalWrite(LED_PIN, LOW);<br>
+}
+            </div>
+            <div class="date-time-led" aria-live="polite"></div>
+        </div>
+
+        <!-- Slide 8 -->
+        <div class="slide">
+            <h2>Réalisation pratique (câblage)</h2>
+            <ul>
+                <li><strong>LED rouge</strong> → broche 13 via résistance 220Ω</li>
+                <li><strong>Bouton ON</strong> → broche 2 avec résistance pull-down</li>
+                <li><strong>Bouton OFF</strong> → broche 3 avec résistance pull-down</li>
+                <li><strong>Alimentation</strong> via port USB</li>
+            </ul>
+            
+            <div class="circuit-diagram">
+                <h3>Schéma de câblage</h3>
+                <p><strong>Pin 2</strong> ← Bouton ON ← +5V</p>
+                <p><strong>Pin 3</strong> ← Bouton OFF ← +5V</p>
+                <p><strong>Pin 13</strong> → Résistance 220Ω → LED → GND</p>
+            </div>
+            <div class="date-time-led" aria-live="polite"></div>
+        </div>
+
+        <!-- Slide 9 -->
+        <div class="slide">
+            <h2>Difficultés rencontrées</h2>
+            <ul>
+                <li><strong>Rebonds des boutons</strong> (signaux parasites)</li>
+                <li><strong>Erreurs de câblage</strong> (connexions incorrectes)</li>
+                <li><strong>Résistances oubliées</strong> (pull-down et limitation)</li>
+                <li><strong>États flottants</strong> des entrées non connectées</li>
+            </ul>
+            <div class="arduino-visual">⚠️ Rebonds • 🔌 Câblage • 🛡️ Résistances • 📡 États flottants</div>
+            <div class="date-time-led" aria-live="polite"></div>
+        </div>
+
+        <!-- Slide 10 -->
+        <div class="slide">
+            <h2>Solutions mises en place</h2>
+            <ul>
+                <li><strong>Résistances pull-down</strong> → stabilisation des entrées</li>
+                <li><strong>Délai anti-rebond</strong> dans le code</li>
+                <li><strong>Vérification systématique</strong> des connexions</li>
+                <li><strong>Tests itératifs</strong> et validation du comportement</li>
+            </ul>
+            <div class="arduino-visual">✅ Pull-down • ⏱️ Anti-rebond • 🔍 Vérification • 🔬 Tests</div>
+            <div class="date-time-led" aria-live="polite"></div>
+        </div>
+
+        <!-- Slide 11 -->
+        <div class="slide">
+            <h2>Pistes d'amélioration</h2>
+            <ul>
+                <li>Ajouter un <code class="highlight">debounce</code> logiciel avancé</li>
+                <li>Créer un <strong>système de bascule</strong> (toggle)</li>
+                <li>Ajouter des <strong>indicateurs visuels</strong> sur les boutons</li>
+                <li><strong>Interface série</strong> pour le debug et monitoring</li>
+            </ul>
+            <div class="arduino-visual">🔧 Debounce • 🔄 Toggle • 💡 Indicateurs • 🖥️ Monitoring</div>
+            <div class="date-time-led" aria-live="polite"></div>
+        </div>
+
+        <!-- Slide 12 -->
+        <div class="slide">
+            <h2>Conclusion</h2>
+            <ul>
+                <li><strong>Projet simple</strong> mais riche pédagogiquement</li>
+            </ul>
+            <h3>J'ai démontré :</h3>
+            <ul>
+                <li><strong>Compétences techniques</strong> (code et câblage)</li>
+                <li><strong>Capacité pédagogique</strong> (explications claires)</li>
+                <li><strong>Capacité de médiation</strong> (projet attractif pour débutants)</li>
+                <li><strong>Approche inclusive</strong> (accessible à tous les niveaux)</li>
+            </ul>
+            <div class="arduino-visual">
+                🎯 Objectif : Valider le titre professionnel<br>
+                <strong>Responsable d'Espace de Médiation Numérique</strong>
+            </div>
+            <div class="interactive-demo">
+                <div class="button-demo">
+                    <div class="button">ON</div>
+                    <div class="led led-red"></div>
+                    <div class="button">OFF</div>
+                </div>
+            </div>
+            <div class="date-time-led" aria-live="polite"></div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" id="prevBtn" onclick="changeSlide(-1)">⬅️ Précédent</button>
+            <button class="btn" id="nextBtn" onclick="changeSlide(1)">Suivant ➡️</button>
+        </div>
+    </div>
+
+    <script>
+        
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>
